@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flavr — Food & Co-Work Downtown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Variables ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange:    #FF6B00;
+      --orange-d:  #E65C00;
+      --yellow:    #FFC94D;
+      --white:     #FFFFFF;
+      --bg:        #F7F7F7;
+      --border:    #E5E5E5;
+      --text:      #1A1A1A;
+      --muted:     #6B7280;
+      --green:     #22C55E;
+      --red:       #EF4444;
+      --nav-h:     72px;
+      --radius:    16px;
+      --max-w:     1200px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      color: var(--text);
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+
+    h1,h2,h3,h4,h5 { font-family: 'Poppins', sans-serif; }
+
+    a { text-decoration: none; color: inherit; }
+
+    img { display: block; max-width: 100%; }
+
+    /* ─── Utilities ─────────────────────────────────────── */
+    .container { max-width: var(--max-w); margin-inline: auto; padding-inline: 24px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      height: 48px; padding-inline: 24px;
+      border-radius: 100px; font-family: 'Poppins', sans-serif;
+      font-weight: 600; font-size: 15px; cursor: pointer;
+      border: none; transition: transform .18s, box-shadow .18s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--orange); color: #fff;
+      box-shadow: 0 4px 20px rgba(255,107,0,.35);
+    }
+    .btn-primary:hover { background: var(--orange-d); box-shadow: 0 8px 28px rgba(255,107,0,.45); }
+    .btn-outline {
+      background: transparent; color: var(--orange);
+      border: 2px solid var(--orange);
+    }
+    .btn-outline:hover { background: var(--orange); color: #fff; }
+    .btn-ghost {
+      background: rgba(255,255,255,.12); color: #fff;
+      backdrop-filter: blur(8px);
+    }
+
+    /* ─── Navbar ────────────────────────────────────────── */
+    .navbar {
+      position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 100;
+      height: var(--nav-h); background: #fff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 16px rgba(0,0,0,.06);
+      display: flex; align-items: center;
+    }
+    .nav-inner {
+      width: 100%; max-width: var(--max-w); margin-inline: auto;
+      padding-inline: 24px;
+      display: flex; align-items: center; gap: 32px;
+    }
+    .nav-logo {
+      font-family: 'Poppins', sans-serif; font-weight: 900;
+      font-size: 26px; letter-spacing: -1px; color: var(--text);
+      flex-shrink: 0;
+    }
+    .nav-logo span { color: var(--orange); }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 4px;
+      list-style: none; margin-inline-start: auto;
+    }
+    .nav-links a {
+      padding: 8px 14px; border-radius: 8px;
+      font-size: 14px; font-weight: 500; color: var(--muted);
+      transition: color .15s, background .15s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--bg); }
+    .nav-links a.active { color: var(--orange); }
+
+    .nav-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--orange); color: #fff;
+      font-size: 10px; font-weight: 700;
+      position: absolute; top: -6px; right: -6px;
+    }
+    .nav-cart { position: relative; }
+    .nav-cart svg { display: block; }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange), var(--yellow));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Poppins', sans-serif; font-weight: 700;
+      color: #fff; font-size: 14px; cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+
+    /* ─── Hero ──────────────────────────────────────────── */
+    .hero {
+      margin-top: var(--nav-h);
+      background: linear-gradient(135deg, #1A1A1A 0%, #2d1a00 50%, #3d2200 100%);
+      min-height: calc(100vh - var(--nav-h));
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+    }
+
+    /* decorative blobs */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 70% 50%, rgba(255,107,0,.18) 0%, transparent 70%),
+                  radial-gradient(ellipse 40% 50% at 20% 80%, rgba(255,201,77,.10) 0%, transparent 60%);
+    }
+    .hero-grain {
+      position: absolute; inset: 0; opacity: .04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+      padding-block: 80px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,107,0,.15); border: 1px solid rgba(255,107,0,.3);
+      border-radius: 100px; padding: 6px 14px;
+      font-size: 12px; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--yellow);
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow span { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); display: inline-block; animation: pulse 2s infinite; }
+
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .5; transform: scale(.7); }
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 900; line-height: 1.05;
+      letter-spacing: -2px; color: #fff;
+      margin-bottom: 20px;
+    }
+    .hero-title .accent { color: var(--orange); }
+    .hero-title .accent-y { color: var(--yellow); }
+
+    .hero-desc {
+      font-size: 17px; line-height: 1.7;
+      color: rgba(255,255,255,.6); max-width: 480px;
+      margin-bottom: 36px;
+    }
+
+    .hero-ctas { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+    .hero-stats {
+      display: flex; gap: 36px; margin-top: 52px;
+      padding-top: 36px; border-top: 1px solid rgba(255,255,255,.1);
+    }
+    .stat-val {
+      font-family: 'Poppins', sans-serif; font-weight: 800;
+      font-size: 28px; color: #fff; line-height: 1;
+    }
+    .stat-val span { color: var(--orange); }
+    .stat-lbl { font-size: 13px; color: rgba(255,255,255,.45); margin-top: 4px; }
+
+    /* hero visual */
+    .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+
+    .hero-plate {
+      width: clamp(280px, 40vw, 480px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #ff8c33, var(--orange-d));
+      display: flex; align-items: center; justify-content: center;
+      font-size: clamp(100px, 15vw, 180px);
+      box-shadow: 0 32px 80px rgba(255,107,0,.45), 0 0 0 24px rgba(255,107,0,.08), 0 0 0 48px rgba(255,107,0,.04);
+      animation: float 4s ease-in-out infinite;
+      position: relative; z-index: 1;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-16px); }
+    }
+
+    /* floating cards */
+    .float-card {
+      position: absolute; background: #fff; border-radius: 14px;
+      padding: 12px 16px; box-shadow: 0 8px 32px rgba(0,0,0,.2);
+      display: flex; align-items: center; gap: 10px;
+      animation: float-card 4s ease-in-out infinite;
+    }
+    .float-card-1 { left: -20px; top: 20%; animation-delay: .5s; }
+    .float-card-2 { right: -10px; bottom: 25%; animation-delay: 1s; }
+    .float-card-3 { right: 10%; top: 5%; animation-delay: 1.8s; }
+
+    @keyframes float-card {
+      0%,100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+    }
+
+    .fc-icon { font-size: 24px; flex-shrink: 0; }
+    .fc-label { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 13px; color: var(--text); }
+    .fc-sub { font-size: 11px; color: var(--muted); }
+    .fc-badge { background: var(--green); color: #fff; font-size: 10px; font-weight: 700; border-radius: 100px; padding: 2px 8px; }
+
+    /* ─── Search Bar ────────────────────────────────────── */
+    .search-bar-wrap {
+      background: #fff; padding: 28px 32px;
+      border-radius: var(--radius); max-width: 860px;
+      margin: -36px auto 0; position: relative; z-index: 10;
+      box-shadow: 0 8px 40px rgba(0,0,0,.10);
+      display: flex; gap: 12px; align-items: center;
+      border: 1px solid var(--border);
+    }
+    .search-field {
+      flex: 1; display: flex; align-items: center; gap: 10px;
+      background: var(--bg); border-radius: 10px;
+      padding: 0 16px; height: 48px; border: 1.5px solid var(--border);
+      transition: border-color .15s;
+    }
+    .search-field:focus-within { border-color: var(--orange); }
+    .search-field input {
+      flex: 1; background: none; border: none; outline: none;
+      font-family: 'Inter', sans-serif; font-size: 14px; color: var(--text);
+    }
+    .search-field input::placeholder { color: var(--muted); }
+    .search-divider { width: 1px; height: 32px; background: var(--border); }
+
+    /* ─── Section commons ───────────────────────────────── */
+    .section { padding-block: 72px; }
+    .section-header { margin-bottom: 40px; }
+    .section-eyebrow {
+      font-size: 12px; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--orange);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(26px, 3.5vw, 38px);
+      font-weight: 800; letter-spacing: -1px; line-height: 1.15;
+    }
+    .section-sub { color: var(--muted); margin-top: 10px; max-width: 520px; }
+
+    .section-header-row { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+
+    /* ─── Categories ────────────────────────────────────── */
+    .categories-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 16px;
+    }
+    .cat-card {
+      background: #fff; border-radius: 14px; padding: 20px 12px;
+      text-align: center; border: 2px solid transparent;
+      cursor: pointer; transition: all .2s;
+    }
+    .cat-card:hover, .cat-card.active {
+      border-color: var(--orange);
+      box-shadow: 0 4px 20px rgba(255,107,0,.12);
+      transform: translateY(-3px);
+    }
+    .cat-card.active { background: #fff8f3; }
+    .cat-emoji { font-size: 34px; margin-bottom: 8px; }
+    .cat-name { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13px; }
+
+    /* ─── Food Grid ─────────────────────────────────────── */
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .food-card {
+      background: #fff; border-radius: var(--radius);
+      overflow: hidden; transition: transform .2s, box-shadow .2s;
+      cursor: pointer; border: 1px solid var(--border);
+    }
+    .food-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,.10); }
+
+    .food-img {
+      height: 190px; background: linear-gradient(135deg, #ffe8d6, #ffd4b0);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 72px; position: relative;
+    }
+    .food-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--orange); color: #fff;
+      font-size: 11px; font-weight: 700; border-radius: 6px;
+      padding: 3px 8px;
+    }
+    .food-badge.veg { background: var(--green); }
+    .food-badge.popular { background: var(--yellow); color: var(--text); }
+
+    .food-body { padding: 16px; }
+    .food-name {
+      font-family: 'Poppins', sans-serif; font-weight: 700;
+      font-size: 16px; margin-bottom: 4px;
+    }
+    .food-desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
+    .food-footer { display: flex; align-items: center; justify-content: space-between; }
+    .food-price { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 18px; }
+    .food-price .currency { font-size: 13px; vertical-align: super; font-weight: 600; }
+    .food-rating { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .food-rating svg { color: var(--yellow); }
+
+    .add-btn {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--orange); color: #fff; border: none;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 20px; font-weight: 300;
+      transition: background .15s, transform .15s;
+    }
+    .add-btn:hover { background: var(--orange-d); transform: scale(1.1); }
+
+    /* ─── Coworking Banner ──────────────────────────────── */
+    .cowork-banner {
+      background: linear-gradient(135deg, #1A1A1A, #2a1000);
+      border-radius: 24px; padding: 56px 64px;
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 32px; align-items: center; position: relative; overflow: hidden;
+    }
+    .cowork-banner::before {
+      content: '';
+      position: absolute; right: -60px; top: -60px;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,107,0,.25), transparent 70%);
+    }
+    .cowork-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,201,77,.12); border: 1px solid rgba(255,201,77,.25);
+      border-radius: 100px; padding: 5px 12px;
+      font-size: 11px; font-weight: 700; color: var(--yellow);
+      text-transform: uppercase; letter-spacing: .06em;
+      margin-bottom: 16px;
+    }
+    .cowork-title {
+      font-size: clamp(24px, 3vw, 36px); font-weight: 800;
+      color: #fff; letter-spacing: -1px; line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .cowork-desc { color: rgba(255,255,255,.55); font-size: 15px; line-height: 1.6; max-width: 480px; margin-bottom: 28px; }
+
+    .cowork-perks { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 32px; }
+    .cowork-perk {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: rgba(255,255,255,.7); font-weight: 500;
+    }
+    .cowork-perk svg { color: var(--green); }
+
+    .cowork-visual {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      position: relative; z-index: 1; min-width: 260px;
+    }
+    .cowork-slot {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px; padding: 14px; cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+    .cowork-slot:hover, .cowork-slot.sel { background: rgba(255,107,0,.15); border-color: rgba(255,107,0,.4); }
+    .slot-time { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 13px; color: #fff; margin-bottom: 2px; }
+    .slot-avail { font-size: 11px; color: var(--green); }
+    .slot-avail.few { color: var(--yellow); }
+    .slot-price { font-size: 11px; color: rgba(255,255,255,.45); margin-top: 4px; }
+
+    /* ─── How It Works ──────────────────────────────────── */
+    .how-bg { background: #fff; }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0; position: relative;
+    }
+    .steps-grid::before {
+      content: '';
+      position: absolute; top: 36px; left: 10%; right: 10%;
+      height: 2px; background: linear-gradient(90deg, var(--border), var(--orange), var(--border));
+      z-index: 0;
+    }
+    .step { text-align: center; padding: 0 24px; position: relative; z-index: 1; }
+    .step-num {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: #fff; border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px; font-size: 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.06);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .step:hover .step-num { border-color: var(--orange); box-shadow: 0 4px 20px rgba(255,107,0,.2); }
+    .step-title { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+    .step-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* ─── Loyalty Strip ─────────────────────────────────── */
+    .loyalty-strip {
+      background: linear-gradient(90deg, var(--orange) 0%, var(--orange-d) 50%, #c44e00 100%);
+      padding: 32px 0; overflow: hidden; position: relative;
+    }
+    .loyalty-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .loyalty-text { color: #fff; }
+    .loyalty-text h3 { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 22px; margin-bottom: 4px; }
+    .loyalty-text p { font-size: 14px; opacity: .8; }
+
+    .loyalty-points {
+      display: flex; gap: 20px;
+    }
+    .lp-card {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+      border-radius: 12px; padding: 14px 20px; text-align: center; min-width: 100px;
+    }
+    .lp-val { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 26px; color: #fff; }
+    .lp-lbl { font-size: 11px; color: rgba(255,255,255,.7); margin-top: 2px; }
+
+    /* ─── Reviews ───────────────────────────────────────── */
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .review-card {
+      background: #fff; border-radius: var(--radius); padding: 24px;
+      border: 1px solid var(--border);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .review-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.07); }
+    .review-stars { color: var(--yellow); font-size: 16px; margin-bottom: 12px; }
+    .review-text { font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 16px; font-style: italic; }
+    .review-author { display: flex; align-items: center; gap: 10px; }
+    .review-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Poppins', sans-serif; font-weight: 700;
+      font-size: 14px; color: #fff; flex-shrink: 0;
+    }
+    .review-name { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; }
+    .review-meta { font-size: 12px; color: var(--muted); }
+
+    /* ─── Footer ────────────────────────────────────────── */
+    footer {
+      background: #111; color: rgba(255,255,255,.6);
+      padding-block: 60px 32px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px; margin-bottom: 48px;
+    }
+    .footer-logo { font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 28px; color: #fff; margin-bottom: 12px; }
+    .footer-logo span { color: var(--orange); }
+    .footer-tagline { font-size: 14px; line-height: 1.6; margin-bottom: 20px; max-width: 260px; }
+    .footer-socials { display: flex; gap: 10px; }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,.08); display: flex;
+      align-items: center; justify-content: center;
+      font-size: 16px; transition: background .15s;
+      cursor: pointer;
+    }
+    .social-btn:hover { background: var(--orange); }
+
+    .footer-col h4 { font-family: 'Poppins', sans-serif; font-weight: 700; color: #fff; margin-bottom: 16px; font-size: 14px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col li a { font-size: 13px; transition: color .15s; }
+    .footer-col li a:hover { color: var(--orange); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+      font-size: 13px;
+    }
+    .footer-bottom a { color: rgba(255,255,255,.4); }
+    .footer-bottom a:hover { color: var(--orange); }
+
+    /* ─── Sticky Cart ───────────────────────────────────── */
+    .cart-fab {
+      position: fixed; bottom: 28px; right: 28px; z-index: 200;
+      background: var(--orange); color: #fff; border: none;
+      border-radius: 100px; padding: 14px 24px;
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px;
+      box-shadow: 0 8px 32px rgba(255,107,0,.45); cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .cart-fab:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(255,107,0,.55); }
+    .cart-fab-count {
+      background: #fff; color: var(--orange);
+      width: 24px; height: 24px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800;
+    }
+
+    /* ─── Notification toast ────────────────────────────── */
+    .toast {
+      position: fixed; bottom: 90px; right: 28px; z-index: 300;
+      background: #1A1A1A; color: #fff;
+      border-radius: 12px; padding: 14px 20px;
+      font-size: 14px; font-weight: 500;
+      display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.2);
+      transform: translateY(20px); opacity: 0;
+      transition: all .3s; pointer-events: none;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ─── Mobile Drawer ─────────────────────────────────── */
+    .drawer-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 150;
+      opacity: 0; pointer-events: none; transition: opacity .25s;
+    }
+    .drawer-overlay.open { opacity: 1; pointer-events: all; }
+    .drawer {
+      position: fixed; inset-block: 0; inset-inline-end: 0;
+      width: 300px; background: #fff; z-index: 160;
+      padding: 32px 24px; display: flex; flex-direction: column; gap: 8px;
+      transform: translateX(100%); transition: transform .3s;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-close { background: none; border: none; font-size: 22px; cursor: pointer; align-self: flex-end; }
+    .drawer a { display: block; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 16px; font-weight: 500; }
+
+    /* ─── Responsive ────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .cowork-banner { grid-template-columns: 1fr; }
+      .cowork-visual { min-width: unset; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; margin-inline-start: auto; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { display: none; }
+      .search-bar-wrap { flex-direction: column; gap: 10px; }
+      .search-divider { display: none; }
+      .steps-grid::before { display: none; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .loyalty-inner { flex-direction: column; text-align: center; }
+      .cowork-banner { padding: 36px 28px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-stats { flex-direction: column; gap: 20px; }
+      .hero-ctas { flex-direction: column; }
+      .hero-ctas .btn { width: 100%; justify-content: center; }
+      .cart-fab span.fab-text { display: none; }
+    }
+
+    /* ─── Animations ────────────────────────────────────── */
+    @keyframes slide-up {
+      from { opacity: 0; transform: translateY(32px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-up { animation: slide-up .6s ease both; }
+    .delay-1 { animation-delay: .1s; }
+    .delay-2 { animation-delay: .2s; }
+    .delay-3 { animation-delay: .3s; }
+    .delay-4 { animation-delay: .4s; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ NAVBAR ═════════════════════════════════ -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Fla<span>vr</span></a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#coworking">Co-Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <!-- Cart icon -->
+      <button class="nav-cart btn-ghost" aria-label="Cart" onclick="openCart()" style="background:none;border:none;cursor:pointer;padding:8px;position:relative;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <span class="nav-badge" id="nav-count">0</span>
+      </button>
+      <div class="nav-avatar" title="Profile" onclick="showToast('Profile coming soon!')">A</div>
+      <button class="btn btn-primary" style="height:40px;font-size:13px;" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Order Now</button>
+      <button class="hamburger" aria-label="Open menu" onclick="openDrawer()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════ HERO ══════════════════════════════════ -->
+<section class="hero" aria-label="Hero">
+  <div class="hero-grain"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <!-- Left copy -->
+      <div>
+        <div class="hero-eyebrow animate-up">
+          <span></span> Downtown's Hottest Spot
+        </div>
+        <h1 class="hero-title animate-up delay-1">
+          Food that <span class="accent">Fuels</span><br />
+          Spaces that <span class="accent-y">Inspire</span>
+        </h1>
+        <p class="hero-desc animate-up delay-2">
+          Order freshly crafted meals delivered in minutes — or book a coworking desk and eat in. One place, two worlds, zero compromise.
+        </p>
+        <div class="hero-ctas animate-up delay-3">
+          <button class="btn btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Browse Menu
+          </button>
+          <button class="btn btn-ghost" onclick="document.getElementById('coworking').scrollIntoView({behavior:'smooth'})">
+            🏢 Book a Desk
+          </button>
+        </div>
+        <div class="hero-stats animate-up delay-4">
+          <div>
+            <div class="stat-val">4.9<span>★</span></div>
+            <div class="stat-lbl">Avg. Rating</div>
+          </div>
+          <div>
+            <div class="stat-val">30<span>min</span></div>
+            <div class="stat-lbl">Avg. Delivery</div>
+          </div>
+          <div>
+            <div class="stat-val">2<span>k+</span></div>
+            <div class="stat-lbl">Happy Customers</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right visual -->
+      <div class="hero-visual">
+        <div class="hero-plate">🍔</div>
+
+        <div class="float-card float-card-1">
+          <div class="fc-icon">✅</div>
+          <div>
+            <div class="fc-label">Order Confirmed</div>
+            <div class="fc-sub">Estimated 28 min</div>
+          </div>
+        </div>
+
+        <div class="float-card float-card-2">
+          <div class="fc-icon">🎁</div>
+          <div>
+            <div class="fc-label">50 Points Earned!</div>
+            <div class="fc-sub">Loyalty reward</div>
+          </div>
+          <div class="fc-badge">New</div>
+        </div>
+
+        <div class="float-card float-card-3">
+          <div class="fc-icon">💺</div>
+          <div>
+            <div class="fc-label">Desk Booked</div>
+            <div class="fc-sub">9AM – 12PM today</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SEARCH BAR ════════════════════════════ -->
+<div class="container">
+  <div class="search-bar-wrap">
+    <div class="search-field" style="flex:2">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search for dishes, beverages..." aria-label="Search menu" />
+    </div>
+    <div class="search-divider"></div>
+    <div class="search-field" style="flex:1">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <input type="text" placeholder="Delivery address..." aria-label="Delivery address" />
+    </div>
+    <div class="search-divider"></div>
+    <select style="height:48px;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding-inline:14px;font-family:inherit;font-size:14px;color:var(--muted);cursor:pointer;outline:none;">
+      <option>🛵 Delivery</option>
+      <option>🏃 Pickup</option>
+    </select>
+    <button class="btn btn-primary" style="flex-shrink:0">Search</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ CATEGORIES ════════════════════════════ -->
+<section class="section" id="menu">
+  <div class="container">
+    <div class="section-header-row">
+      <div class="section-header" style="margin-bottom:0">
+        <div class="section-eyebrow">What's on today</div>
+        <h2 class="section-title">Browse by Category</h2>
+      </div>
+    </div>
+    <div class="categories-grid" style="margin-top:32px" role="list">
+      <!-- JS will inject these; also static fallback -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FOOD GRID ═════════════════════════════ -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-header-row">
+      <div class="section-header" style="margin-bottom:0">
+        <div class="section-eyebrow">Fresh &amp; Popular</div>
+        <h2 class="section-title">Today's Menu</h2>
+        <p class="section-sub">Hand-crafted with local ingredients, ready to wow your taste buds.</p>
+      </div>
+      <button class="btn btn-outline" onclick="showToast('Full menu coming soon!')">View All</button>
+    </div>
+    <div class="food-grid" id="food-grid" style="margin-top:32px" role="list"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ HOW IT WORKS ══════════════════════════ -->
+<section class="section how-bg" id="about">
+  <div class="container">
+    <div class="section-header" style="text-align:center;margin-bottom:56px">
+      <div class="section-eyebrow">Simple as 1-2-3</div>
+      <h2 class="section-title">How Flavr Works</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">🛒</div>
+        <div class="step-title">Browse &amp; Pick</div>
+        <div class="step-desc">Explore our menu, customise your order and add your favourites to the cart.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">💳</div>
+        <div class="step-title">Secure Checkout</div>
+        <div class="step-desc">Pay safely with Razorpay. Multiple payment modes supported.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">📍</div>
+        <div class="step-title">Live Tracking</div>
+        <div class="step-desc">Real-time order tracking right to your doorstep. Stay in the loop.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">🎉</div>
+        <div class="step-title">Enjoy &amp; Earn</div>
+        <div class="step-desc">Dig in and collect loyalty points every time you order with us.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ COWORKING ═════════════════════════════ -->
+<section class="section" id="coworking">
+  <div class="container">
+    <div class="cowork-banner">
+      <div>
+        <div class="cowork-eyebrow">✦ Coworking Spaces</div>
+        <h2 class="cowork-title">Work. Eat. Repeat.<br/>All Under One Roof.</h2>
+        <p class="cowork-desc">Book a dedicated desk or private cabin for a few hours. Enjoy high-speed WiFi, great coffee and fresh food — because the best ideas happen when you're well-fed.</p>
+        <div class="cowork-perks">
+          <div class="cowork-perk">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            High-Speed WiFi
+          </div>
+          <div class="cowork-perk">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Complimentary Coffee
+          </div>
+          <div class="cowork-perk">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Private Cabins
+          </div>
+          <div class="cowork-perk">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            10% food discount
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="showToast('Booking calendar opening soon!')">Book a Slot</button>
+      </div>
+
+      <!-- Time slot picker -->
+      <div>
+        <div style="color:rgba(255,255,255,.5);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;">Available Today</div>
+        <div class="cowork-visual" id="cowork-slots"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ LOYALTY ═══════════════════════════════ -->
+<div class="loyalty-strip">
+  <div class="container">
+    <div class="loyalty-inner">
+      <div class="loyalty-text">
+        <h3>🏆 Flavr Loyalty Club</h3>
+        <p>Earn points on every order. Redeem for free food and desk time.</p>
+      </div>
+      <div class="loyalty-points">
+        <div class="lp-card">
+          <div class="lp-val">1x</div>
+          <div class="lp-lbl">Pt per ₹10 spent</div>
+        </div>
+        <div class="lp-card">
+          <div class="lp-val">100</div>
+          <div class="lp-lbl">Pts = ₹50 off</div>
+        </div>
+        <div class="lp-card">
+          <div class="lp-val">500</div>
+          <div class="lp-lbl">Pts = Free Desk</div>
+        </div>
+      </div>
+      <button class="btn" style="background:#fff;color:var(--orange);" onclick="showToast('Sign up to join Loyalty Club!')">Join Free →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ REVIEWS ═══════════════════════════════ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-header-row">
+      <div>
+        <div class="section-eyebrow">Word on the street</div>
+        <h2 class="section-title">What Our Customers Say</h2>
+      </div>
+      <button class="btn btn-outline" onclick="showToast('Write a review after your first order!')">Leave a Review</button>
+    </div>
+    <div class="reviews-grid" id="reviews-grid" style="margin-top:32px"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FOOTER ════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Fla<span>vr</span></div>
+        <p class="footer-tagline">Downtown's hybrid food delivery and coworking destination. Eat well. Work well. Live well.</p>
+        <div class="footer-socials">
+          <div class="social-btn" onclick="showToast('Instagram coming soon!')">📸</div>
+          <div class="social-btn" onclick="showToast('Twitter coming soon!')">🐦</div>
+          <div class="social-btn" onclick="showToast('Facebook coming soon!')">📘</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#coworking">Co-Work</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#" onclick="showToast('FAQ page coming soon!')">FAQ</a></li>
+          <li><a href="#" onclick="showToast('Contact form coming soon!')">Contact Us</a></li>
+          <li><a href="#" onclick="showToast('Order tracking coming soon!')">Track Order</a></li>
+          <li><a href="#" onclick="showToast('Refund policy coming soon!')">Refund Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a>📍 12 Park Ave, Downtown</a></li>
+          <li><a>📞 +91 98765 43210</a></li>
+          <li><a>✉️ hello@flavr.in</a></li>
+          <li><a>🕐 9AM – 11PM daily</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Flavr. All rights reserved.</span>
+      <div style="display:flex;gap:20px">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════ STICKY CART FAB ═══════════════════════ -->
+<button class="cart-fab" id="cart-fab" onclick="showToast('Cart coming soon!')" style="display:none">
+  🛒
+  <span class="fab-text">My Cart</span>
+  <div class="cart-fab-count" id="cart-count">0</div>
+</button>
+
+<!-- ═══════════════════════════════ TOAST ════════════════════════════════ -->
+<div class="toast" id="toast" role="alert" aria-live="polite">
+  <span id="toast-icon">✅</span>
+  <span id="toast-msg">Item added to cart!</span>
+</div>
+
+<!-- Mobile drawer -->
+<div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer" role="dialog" aria-label="Mobile menu">
+  <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  <a href="#">🏠 Home</a>
+  <a href="#menu" onclick="closeDrawer()">🍽️ Menu</a>
+  <a href="#coworking" onclick="closeDrawer()">🏢 Co-Work</a>
+  <a href="#about" onclick="closeDrawer()">ℹ️ About</a>
+  <a href="#contact" onclick="closeDrawer()">📞 Contact</a>
+  <button class="btn btn-primary" style="margin-top:16px;width:100%;justify-content:center;" onclick="closeDrawer();document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Order Now</button>
+</div>
+
+<!-- ═══════════════════════════════ SCRIPTS ═══════════════════════════════ -->
+<script>
+// ── Data ─────────────────────────────────────────────────────────────────
+const categories = [
+  { emoji:'🍔', name:'Burgers' },
+  { emoji:'🍕', name:'Pizza' },
+  { emoji:'🍜', name:'Noodles' },
+  { emoji:'🥗', name:'Salads' },
+  { emoji:'🌮', name:'Wraps' },
+  { emoji:'🍦', name:'Desserts' },
+  { emoji:'☕', name:'Beverages' },
+  { emoji:'🍱', name:'Combos' },
+];
+
+const menuItems = [
+  { id:1, name:'Classic Smash Burger', desc:'Double smash patty, cheddar, pickles, special sauce', price:299, emoji:'🍔', badge:'Popular', badgeType:'popular', rating:4.8, votes:312 },
+  { id:2, name:'Margherita Stone Bake', desc:'San Marzano tomato, buffalo mozzarella, fresh basil', price:349, emoji:'🍕', badge:'Veg', badgeType:'veg', rating:4.7, votes:198 },
+  { id:3, name:'Spicy Ramen Bowl', desc:'Rich tonkotsu broth, chashu pork, soft boiled egg', price:279, emoji:'🍜', badge:'New', badgeType:'', rating:4.6, votes:87 },
+  { id:4, name:'Grilled Chicken Wrap', desc:'Grilled chicken, avocado, chipotle mayo, greens', price:229, emoji:'🌮', badge:'Bestseller', badgeType:'popular', rating:4.9, votes:456 },
+  { id:5, name:'Power Greens Salad', desc:'Quinoa, roasted chickpeas, lemon tahini dressing', price:199, emoji:'🥗', badge:'Veg', badgeType:'veg', rating:4.5, votes:134 },
+  { id:6, name:'Nutella Waffle Sundae', desc:'Belgian waffle, Nutella drizzle, vanilla ice cream', price:189, emoji:'🍦', badge:'', badgeType:'', rating:4.8, votes:220 },
+  { id:7, name:'Cold Brew Coffee', desc:'12-hour cold-steeped, served over ice with oat milk', price:149, emoji:'☕', badge:'Veg', badgeType:'veg', rating:4.7, votes:302 },
+  { id:8, name:'Meal Combo Box', desc:'Main + sides + drink — save 20% vs ordering separately', price:449, emoji:'🍱', badge:'Deal', badgeType:'popular', rating:4.9, votes:178 },
+];
+
+const reviews = [
+  { name:'Riya Sharma', initial:'R', color:'#FF6B00', stars:5, text:'Honestly one of the best burgers in the city. The smash patty was perfectly crispy, and delivery was under 25 minutes. Will definitely order again!', item:'Classic Smash Burger', date:'2 days ago' },
+  { name:'Aditya Rao', initial:'A', color:'#22C55E', stars:5, text:'The coworking space is a hidden gem. Great WiFi, power sockets everywhere, and the food discount makes it even better for a long work day.', item:'Co-Work Member', date:'1 week ago' },
+  { name:'Priya Mehra', initial:'P', color:'#6366F1', stars:5, text:'Ordered the Power Greens Salad and it was incredibly fresh. Love how easy the loyalty points system is. Already redeemed twice!', item:'Power Greens Salad', date:'3 days ago' },
+  { name:'Karan Gupta', initial:'K', color:'#F59E0B', stars:5, text:'Tracking worked flawlessly and the notifications kept me updated throughout. Modern, fast, and delicious. This is how food apps should work.', item:'Spicy Ramen Bowl', date:'5 days ago' },
+  { name:'Sneha Nair', initial:'S', color:'#EF4444', stars:5, text:'The cold brew is elite. Sat at a desk, got my work done, sipped amazing coffee. Flavr has completely replaced my old café routine.', item:'Cold Brew Coffee', date:'1 day ago' },
+  { name:'Arjun Pillai', initial:'A', color:'#8B5CF6', stars:5, text:'Meal Combo Box is insane value. Huge portion, everything was warm on arrival, and the packaging is gorgeous. 10/10 would recommend.', item:'Meal Combo Box', date:'4 days ago' },
+];
+
+const coworkSlots = [
+  { time:'9 AM – 12 PM', avail:'4 seats', price:'₹199/seat', hot: false },
+  { time:'12 PM – 3 PM', avail:'2 seats', price:'₹199/seat', hot: true },
+  { time:'3 PM – 6 PM', avail:'6 seats', price:'₹149/seat', hot: false },
+  { time:'6 PM – 9 PM', avail:'8 seats', price:'₹149/seat', hot: false },
+];
+
+// ── State ─────────────────────────────────────────────────────────────────
+let cartCount = 0;
+let activeCategory = 'Burgers';
+
+// ── Render Categories ─────────────────────────────────────────────────────
+function renderCategories() {
+  const el = document.querySelector('.categories-grid');
+  el.innerHTML = categories.map(c => `
+    <div class="cat-card ${c.name === activeCategory ? 'active' : ''}" onclick="filterCategory('${c.name}')" role="listitem" tabindex="0" aria-label="${c.name}">
+      <div class="cat-emoji">${c.emoji}</div>
+      <div class="cat-name">${c.name}</div>
+    </div>
+  `).join('');
+}
+
+function filterCategory(name) {
+  activeCategory = name;
+  renderCategories();
+  showToast(`Showing ${name}`, '🔍');
+}
+
+// ── Render Food Grid ──────────────────────────────────────────────────────
+function renderFoodGrid() {
+  const el = document.getElementById('food-grid');
+  el.innerHTML = menuItems.map(item => `
+    <article class="food-card" role="listitem" onclick="selectItem(${item.id})">
+      <div class="food-img">
+        <span style="font-size:72px">${item.emoji}</span>
+        ${item.badge ? `<div class="food-badge ${item.badgeType}">${item.badge}</div>` : ''}
+      </div>
+      <div class="food-body">
+        <div class="food-name">${item.name}</div>
+        <div class="food-desc">${item.desc}</div>
+        <div class="food-footer">
+          <div>
+            <div class="food-price"><span class="currency">₹</span>${item.price}</div>
+            <div class="food-rating">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="#FFC94D" stroke="#FFC94D" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              ${item.rating} (${item.votes})
+            </div>
+          </div>
+          <button class="add-btn" onclick="event.stopPropagation();addToCart(${item.id})" aria-label="Add ${item.name} to cart">+</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+// ── Render Cowork Slots ───────────────────────────────────────────────────
+function renderSlots() {
+  const el = document.getElementById('cowork-slots');
+  el.innerHTML = coworkSlots.map((s, i) => `
+    <div class="cowork-slot ${i === 0 ? 'sel' : ''}" onclick="selectSlot(this)">
+      <div class="slot-time">${s.time}</div>
+      <div class="slot-avail ${s.hot ? 'few' : ''}">${s.hot ? '🔥 ' : '✅ '}${s.avail} left</div>
+      <div class="slot-price">${s.price}</div>
+    </div>
+  `).join('');
+}
+
+function selectSlot(el) {
+  document.querySelectorAll('.cowork-slot').forEach(s => s.classList.remove('sel'));
+  el.classList.add('sel');
+  showToast('Slot selected! Click "Book a Slot" to confirm.', '💺');
+}
+
+// ── Render Reviews ────────────────────────────────────────────────────────
+function renderReviews() {
+  const el = document.getElementById('reviews-grid');
+  el.innerHTML = reviews.map(r => `
+    <div class="review-card">
+      <div class="review-stars">${'★'.repeat(r.stars)}</div>
+      <p class="review-text">"${r.text}"</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:${r.color}">${r.initial}</div>
+        <div>
+          <div class="review-name">${r.name}</div>
+          <div class="review-meta">${r.item} · ${r.date}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── Cart Logic ────────────────────────────────────────────────────────────
+function addToCart(id) {
+  cartCount++;
+  const item = menuItems.find(m => m.id === id);
+  document.getElementById('nav-count').textContent = cartCount;
+  document.getElementById('cart-count').textContent = cartCount;
+  document.getElementById('cart-fab').style.display = 'flex';
+  showToast(`${item.name} added to cart!`, '🛒');
+}
+
+function openCart() {
+  showToast(cartCount === 0 ? 'Your cart is empty. Add some items!' : `You have ${cartCount} item(s) in cart.`, '🛒');
+}
+
+function selectItem(id) {
+  const item = menuItems.find(m => m.id === id);
+  showToast(`${item.name} — ₹${item.price}. Tap + to add to cart.`, item.emoji);
+}
+
+// ── Toast ─────────────────────────────────────────────────────────────────
+let toastTimeout;
+function showToast(msg, icon='✅') {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  document.getElementById('toast-icon').textContent = icon;
+  t.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── Mobile Drawer ─────────────────────────────────────────────────────────
+function openDrawer() {
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('drawer-overlay').classList.add('open');
+}
+function closeDrawer() {
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('drawer-overlay').classList.remove('open');
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────
+renderCategories();
+renderFoodGrid();
+renderSlots();
+renderReviews();
+
+// Keyboard nav for category cards
+document.querySelectorAll && document.addEventListener('keydown', e => {
+  if (e.target.classList.contains('cat-card') && (e.key === 'Enter' || e.key === ' ')) {
+    e.target.click();
+  }
+});
+</script>
+</body>
+</html>
